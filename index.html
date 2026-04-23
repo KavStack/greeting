@@ -13,10 +13,10 @@
       gap: 30px; 
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh; 
       margin: 0;
       font-family: sans-serif;
-      overflow: hidden;
+      overflow-x: hidden; 
     }
 
     .click-instruction {
@@ -27,6 +27,10 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       animation: pulse 1.5s infinite;
+      /* NEW: Added text alignment and padding to allow it to wrap gracefully on small screens */
+      text-align: center;
+      padding: 0 20px;
+      line-height: 1.4;
     }
 
     @keyframes pulse {
@@ -37,11 +41,13 @@
 
     .card-container {
       perspective: 1200px;
+      -webkit-perspective: 1200px; 
       width: 450px;
       height: 320px;
       position: relative;
       cursor: pointer;
       transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .card-cover, .card-inside {
@@ -53,6 +59,7 @@
       border-radius: 8px;
       box-shadow: 0 15px 35px rgba(0,0,0,0.4);
       transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     /* --- INSIDE RIGHT CARD STYLES --- */
@@ -99,15 +106,17 @@
     .card-cover {
       z-index: 2;
       transform-origin: left center;
+      -webkit-transform-origin: left center;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d; 
     }
 
     .cover-front, .cover-back {
       position: absolute;
       width: 100%;
       height: 100%;
-      -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden; 
       border-radius: 8px;
     }
 
@@ -115,6 +124,7 @@
     .cover-back {
       background-color: #1a2c42; 
       transform: rotateY(180deg); 
+      -webkit-transform: rotateY(180deg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -261,45 +271,47 @@
     /* --- THE OPEN ANIMATION (Default / Desktop) --- */
     .card-container.open {
       transform: translateX(225px);
+      -webkit-transform: translateX(225px);
     }
 
-    /* THIS IS THE LINE I ACCIDENTALLY DELETED! */
     .card-container.open .card-cover {
       transform: rotateY(-160deg); 
+      -webkit-transform: rotateY(-160deg); 
     }
-
 
     /* =========================================
-       NEW: MOBILE RESPONSIVENESS
+       MOBILE RESPONSIVENESS
        ========================================= */
     
-    /* For Tablets and smaller laptops */
     @media (max-width: 1000px) {
-      .card-container { transform: scale(0.8); }
-      .card-container.open { transform: scale(0.8) translateX(225px); }
+      .card-container { transform: scale(0.8); -webkit-transform: scale(0.8); }
+      .card-container.open { transform: scale(0.8) translateX(225px); -webkit-transform: scale(0.8) translateX(225px); }
     }
 
-    /* For Large Phones / Small Tablets */
     @media (max-width: 768px) {
-      .card-container { transform: scale(0.6); }
-      .card-container.open { transform: scale(0.6) translateX(225px); }
+      .card-container { transform: scale(0.6); -webkit-transform: scale(0.6); }
+      .card-container.open { transform: scale(0.6) translateX(225px); -webkit-transform: scale(0.6) translateX(225px); }
     }
 
-    /* For Standard Mobile Phones */
     @media (max-width: 480px) {
       body { gap: 10px; } 
       .card-container { 
         transform: scale(0.4); 
+        -webkit-transform: scale(0.4);
         -webkit-tap-highlight-color: transparent; 
       }
-      .card-container.open { transform: scale(0.4) translateX(225px); }
-      .click-instruction { font-size: 0.9rem; }
+      /* NEW: Reduced translateX to 120px so it doesn't push off the screen */
+      .card-container.open { 
+        transform: scale(0.4) translateX(120px); 
+        -webkit-transform: scale(0.4) translateX(120px);
+      }
+      .click-instruction { font-size: 0.9rem; max-width: 95vw; }
     }
 
-    /* For Very Narrow Phones */
     @media (max-width: 380px) {
-      .card-container { transform: scale(0.35); }
-      .card-container.open { transform: scale(0.35) translateX(225px); }
+      .card-container { transform: scale(0.35); -webkit-transform: scale(0.35); }
+      /* NEW: Reduced translateX to 100px so it doesn't push off the screen */
+      .card-container.open { transform: scale(0.35) translateX(100px); -webkit-transform: scale(0.35) translateX(100px); }
     }
 
   </style>
