@@ -6,7 +6,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
   <title>HBD Ravikumar Sammeta</title>
   <style>
-    /* UPDATED: Body now stacks items vertically with a gap */
     body {
       background-color: #e5e5e5;
       display: flex;
@@ -20,9 +19,8 @@
       overflow: hidden;
     }
 
-    /* The pulsing click instruction (Now styled to sit outside) */
     .click-instruction {
-      color: #1a2c42; /* Changed to dark navy so it shows up on the light grey background */
+      color: #1a2c42; 
       font-family: sans-serif;
       font-weight: bold;
       font-size: 1.1rem;
@@ -260,14 +258,50 @@
     .c4 { top: 60%; left: 80%; background: #a29bfe; }
     .c5 { top: 45%; left: 50%; background: #74b9ff; }
 
-    /* --- THE OPEN ANIMATION --- */
+    /* --- THE OPEN ANIMATION (Default / Desktop) --- */
     .card-container.open {
       transform: translateX(225px);
     }
 
+    /* THIS IS THE LINE I ACCIDENTALLY DELETED! */
     .card-container.open .card-cover {
       transform: rotateY(-160deg); 
     }
+
+
+    /* =========================================
+       NEW: MOBILE RESPONSIVENESS
+       ========================================= */
+    
+    /* For Tablets and smaller laptops */
+    @media (max-width: 1000px) {
+      .card-container { transform: scale(0.8); }
+      .card-container.open { transform: scale(0.8) translateX(225px); }
+    }
+
+    /* For Large Phones / Small Tablets */
+    @media (max-width: 768px) {
+      .card-container { transform: scale(0.6); }
+      .card-container.open { transform: scale(0.6) translateX(225px); }
+    }
+
+    /* For Standard Mobile Phones */
+    @media (max-width: 480px) {
+      body { gap: 10px; } 
+      .card-container { 
+        transform: scale(0.4); 
+        -webkit-tap-highlight-color: transparent; 
+      }
+      .card-container.open { transform: scale(0.4) translateX(225px); }
+      .click-instruction { font-size: 0.9rem; }
+    }
+
+    /* For Very Narrow Phones */
+    @media (max-width: 380px) {
+      .card-container { transform: scale(0.35); }
+      .card-container.open { transform: scale(0.35) translateX(225px); }
+    }
+
   </style>
 </head>
 <body>
