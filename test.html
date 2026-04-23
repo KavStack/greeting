@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>HBD Ravikumar Sammeta</title>
+  <style>
+    /* UPDATED: Body now stacks items vertically with a gap */
+    body {
+      background-color: #e5e5e5;
+      display: flex;
+      flex-direction: column; 
+      gap: 30px; 
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    /* The pulsing click instruction (Now styled to sit outside) */
+    .click-instruction {
+      color: #1a2c42; /* Changed to dark navy so it shows up on the light grey background */
+      font-family: sans-serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0.5; transform: scale(0.98); }
+    }
+
+    .card-container {
+      perspective: 1200px;
+      width: 450px;
+      height: 320px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card-cover, .card-inside {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* --- INSIDE RIGHT CARD STYLES --- */
+    .card-inside {
+      background-color: #1a2c42; 
+      z-index: 1;
+      padding: 30px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #ffffff; 
+    }
+
+    .inside-header {
+      border: 2px dotted #ffffff;
+      padding: 10px;
+      font-family: sans-serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .message-content {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .salutation { margin-bottom: 15px; }
+    .body-text { margin-bottom: 20px; }
+    
+    .signature {
+      text-align: right;
+      text-decoration: underline;
+      margin-top: 20px;
+      font-size: 2rem;
+    }
+
+    /* --- THE 3D COVER STRUCTURE --- */
+    .card-cover {
+      z-index: 2;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+    }
+
+    .cover-front, .cover-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 8px;
+    }
+
+    /* --- INSIDE LEFT PAGE (THE IMAGE CONTAINER) --- */
+    .cover-back {
+      background-color: #1a2c42; 
+      transform: rotateY(180deg); 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .teddy-photo {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain; 
+      border-radius: 8px; 
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); 
+    }
+
+    /* --- FRONT COVER DESIGN --- */
+    .cover-front {
+      background-color: #1a2c42;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 20px 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .balloons-front {
+      display: flex;
+      justify-content: space-around;
+      width: 85%;
+      margin-top: 5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .balloon-f {
+      width: 35px;
+      height: 45px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      position: relative;
+      box-shadow: inset -4px -4px 8px rgba(0,0,0,0.2);
+    }
+
+    .balloon-f::before {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 6px;
+      background-color: inherit;
+      border-radius: 3px;
+    }
+
+    .balloon-f::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 15px;
+      height: 35px;
+      border-left: 1px solid rgba(255,255,255,0.4);
+      border-bottom: 1px solid transparent;
+      border-radius: 0 0 0 100%;
+      transform: translateX(-50%);
+    }
+
+    .b-blue { background-color: #74b9ff; }
+    .b-pink { background-color: #ff7675; }
+    .b-yellow { background-color: #fdcb6e; }
+    .b-purple { background-color: #a29bfe; }
+    .b-green { background-color: #55efc4; }
+
+    .bunting-container {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      margin-top: 10px;
+      z-index: 1;
+    }
+
+    .bunting-line {
+      position: absolute;
+      width: 110%;
+      height: 80px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      top: -45px;
+      left: -5%;
+      z-index: -1;
+    }
+
+    .flag {
+      width: 45px;
+      height: 60px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      display: flex;
+      justify-content: center;
+      color: white;
+      font-family: 'Arial Rounded MT Bold', sans-serif;
+      font-size: 1.5rem;
+      padding-top: 8px;
+      margin: 0 2px;
+      box-sizing: border-box;
+    }
+
+    .flag-1 { background-color: #9b59b6; }
+    .flag-2 { background-color: #1abc9c; }
+    .flag-3 { background-color: #e84393; }
+    .flag-4 { background-color: #3498db; }
+    .flag-5 { background-color: #f1c40f; }
+
+    .cover-birthday {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      color: white;
+      margin-top: -15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .confetti {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .c1 { top: 20%; left: 10%; background: #fdcb6e; }
+    .c2 { top: 30%; left: 85%; background: #ff7675; }
+    .c3 { top: 70%; left: 15%; background: #55efc4; }
+    .c4 { top: 60%; left: 80%; background: #a29bfe; }
+    .c5 { top: 45%; left: 50%; background: #74b9ff; }
+
+    /* --- THE OPEN ANIMATION --- */
+    .card-container.open {
+      transform: translateX(225px);
+    }
+
+    .card-container.open .card-cover {
+      transform: rotateY(-160deg); 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="click-instruction">Click on the card to open/close</div>
+
+  <div class="card-container" onclick="this.classList.toggle('open')">
+    
+    <div class="card-inside">
+      <div class="inside-header">HAPPY BIRTHDAY RAVI!</div>
+      
+      <div class="message-content">
+        
+        <div class="body-text">
+          Wishing you a year of 200 OK status, zero bugs, and perfectly secure connections.
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="card-cover">
+      
+      <div class="cover-back">
+        <div class="image-wrapper">
+          <img src="teddy.gif" alt="Cute Birthday Image" class="teddy-photo">
+        </div>
+      </div>
+
+      <div class="cover-front">
+
+        <div class="confetti c1"></div>
+        <div class="confetti c2"></div>
+        <div class="confetti c3"></div>
+        <div class="confetti c4"></div>
+        <div class="confetti c5"></div>
+
+        <div class="balloons-front">
+          <div class="balloon-f b-blue"></div>
+          <div class="balloon-f b-pink"></div>
+          <div class="balloon-f b-yellow"></div>
+          <div class="balloon-f b-purple"></div>
+          <div class="balloon-f b-green"></div>
+        </div>
+        
+        <div class="bunting-container">
+          <div class="bunting-line"></div>
+          <div class="flag flag-1">H</div>
+          <div class="flag flag-2">A</div>
+          <div class="flag flag-3">P</div>
+          <div class="flag flag-4">P</div>
+          <div class="flag flag-5">Y</div>
+        </div>
+        
+        <div class="cover-birthday">Birthday!</div>
+      </div>
+
+    </div>
+    
+  </div>
+
+</body>
+</html>
